@@ -1,0 +1,29 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+    <!-- Zone publicitaire (remplace par ton code AdSense si tu en as un) -->
+    <div class="alert alert-info text-center">
+        🎯 Publicité : Découvrez nos partenaires ! (Ici tu peux mettre une image ou un code AdSense)
+    </div>
+
+    <h2>Rechercher un produit</h2>
+    <form method="get" action="{% url 'search' %}">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-6">
+                <label for="q" class="form-label">Nom du produit</label>
+                <input type="text" class="form-control" id="q" name="q" placeholder="Ex: iPhone 13" required>
+            </div>
+            <div class="col-md-4">
+                <label for="pays" class="form-label">Pays (pour la devise)</label>
+                <select class="form-select" id="pays" name="pays">
+                    {% for code, info in pays_list.items %}
+                        <option value="{{ code }}" {% if code == pays %}selected{% endif %}>{{ info.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Rechercher</button>
+            </div>
+        </div>
+    </form>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+    <h2>Résultats pour "{{ query }}"</h2>
+    <p><strong>Pays sélectionné :</strong> {{ pays_nom }}</p>
+    {% if filtered_count %}
+        <p class="text-muted">{{ filtered_count }} produits non pertinents ont été retirés.</p>
+    {% endif %}
+    <a href="{% url 'home' %}" class="btn btn-secondary mb-3">Nouvelle recherche</a>
+
+    {% if error %}
+        <div class="alert alert-warning">{{ error }}</div>
+    {% elif products %}
+        <div class="row">
+            {% for product in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        {% if product.image_url %}
+                            <img src="{{ product.image_url }}" class="card-img-top" alt="{{ product.name }}" style="max-height: 200px; object-fit: contain;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text">
+                                <strong>Prix : 
+                                    {% if pays == 'ma' %}
+                                        {{ product.price }} DH
+                                    {% else %}
+                                        {{ product.price }} (devise locale)
+                                    {% endif %}
+                                </strong><br>
+                                <small>Source : {{ product.source }}</small>
+                            </p>
+                            <a href="{{ product.product_url }}" class="btn btn-primary" target="_blank">Voir l'offre sur le site officiel</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Aucun produit trouvé. Essayez une autre recherche.</p>
+    {% endif %}
+{% endblock %}
